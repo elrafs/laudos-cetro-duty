@@ -1152,14 +1152,14 @@ try{const oc=clearAll;clearAll=function(){hide();return oc.apply(this,arguments)
 #lgn .e{min-height:18px;margin:10px 0 0;font-size:12.5px;color:#ff8d7a}
 #lgn .h{margin:12px 0 0;font-size:11.5px;color:#7d92a6;line-height:1.45}
 </style>
-<div id="lgn" role="dialog" aria-modal="true" aria-labelledby="lgt"><form class="c" autocomplete="off"><h2 id="lgt">Sistema de Elaboração de Laudos Técnicos</h2><p class="s">by Cetro Duty · acesso da equipe</p><label for="lgu">Usuário</label><input id="lgu" name="u" placeholder="Seu nome ou ASS_TEC_DUTY" autocapitalize="off" spellcheck="false"><label for="lgp">Senha</label><input id="lgp" name="p" type="password" autocomplete="off"><p class="e" id="lge" role="alert"></p><button type="submit" id="lgb">Entrar</button><p class="h">A senha fica salva apenas neste navegador e é conferida no servidor da equipe. Ela não está escrita no código da página.</p></form></div>
+<div id="lgn" role="dialog" aria-modal="true" aria-labelledby="lgt"><form class="c" autocomplete="off"><h2 id="lgt">Sistema de Elaboração de Laudos Técnicos</h2><p class="s">by Cetro Duty · acesso da equipe</p><label for="lgu">Usuário</label><input id="lgu" name="u" placeholder="Seu nome ou Convidado" autocapitalize="off" spellcheck="false"><label for="lgp">Senha</label><input id="lgp" name="p" type="password" autocomplete="off"><p class="e" id="lge" role="alert"></p><button type="submit" id="lgb">Entrar</button><p class="h">A senha fica salva apenas neste navegador e é conferida no servidor da equipe. Ela não está escrita no código da página.</p></form></div>
 <script>
 (function(){
 const el=document.getElementById('lgn'),f=el.querySelector('form'),u=document.getElementById('lgu'),p=document.getElementById('lgp'),e=document.getElementById('lge'),b=document.getElementById('lgb');
 function need(){try{if(window.claude)return false;if(localStorage.getItem(PX_C))return false;if(typeof gemKey=='function'&&gemKey())return false;return true}catch(x){return true}}
 function open(){el.classList.add('on');setTimeout(()=>{(u.value?p:u).focus()},50)}
 function fmtNome(v){v=String(v||'').trim().replace(/\s+/g,' ');if(!v||v!==v.toLowerCase()&&v!==v.toUpperCase())return v;return v.toLowerCase().split(' ').map((w,i)=>(i&&/^(da|de|do|das|dos|e)$/.test(w))?w:w.charAt(0).toUpperCase()+w.slice(1)).join(' ')}
-function nomeOk(v){return v&&!/^ass_tec_duty$/i.test(v.trim())&&v.trim().split(/\s+/).filter(x=>x.replace(/\./g,'')).length>=2}
+function nomeOk(v){return v&&!/^(convidado|ass_tec_duty)$/i.test(v.trim())&&v.trim().split(/\s+/).filter(x=>x.replace(/\./g,'')).length>=2}
 function autoNome(){try{const raw=localStorage.getItem('laudo_user_v1')||'';if(!nomeOk(raw))return;const nm=fmtNome(raw),a=document.getElementById('atd');if(!a||a.value.trim())return;a.value=nm;try{localStorage.setItem(NMK,nm)}catch(x){}a.dispatchEvent(new Event('input',{bubbles:true}));a.dispatchEvent(new Event('change',{bubbles:true}))}catch(x){}}
 function close(){el.classList.remove('on');try{aiRefresh()}catch(x){}autoNome()}
 f.onsubmit=async ev=>{ev.preventDefault();const nm=u.value.trim(),pw=p.value.trim();
