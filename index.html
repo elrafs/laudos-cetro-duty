@@ -1158,7 +1158,10 @@ try{const oc=clearAll;clearAll=function(){hide();return oc.apply(this,arguments)
 const el=document.getElementById('lgn'),f=el.querySelector('form'),u=document.getElementById('lgu'),p=document.getElementById('lgp'),e=document.getElementById('lge'),b=document.getElementById('lgb');
 function need(){try{if(window.claude)return false;if(localStorage.getItem(PX_C))return false;if(typeof gemKey=='function'&&gemKey())return false;return true}catch(x){return true}}
 function open(){el.classList.add('on');setTimeout(()=>{(u.value?p:u).focus()},50)}
-function close(){el.classList.remove('on');try{aiRefresh()}catch(x){}}
+function fmtNome(v){v=String(v||'').trim().replace(/\s+/g,' ');if(!v||v!==v.toLowerCase()&&v!==v.toUpperCase())return v;return v.toLowerCase().split(' ').map((w,i)=>(i&&/^(da|de|do|das|dos|e)$/.test(w))?w:w.charAt(0).toUpperCase()+w.slice(1)).join(' ')}
+function nomeOk(v){return v&&!/^ass_tec_duty$/i.test(v.trim())&&v.trim().split(/\s+/).filter(x=>x.replace(/\./g,'')).length>=2}
+function autoNome(){try{const raw=localStorage.getItem('laudo_user_v1')||'';if(!nomeOk(raw))return;const nm=fmtNome(raw),a=document.getElementById('atd');if(!a||a.value.trim())return;a.value=nm;try{localStorage.setItem(NMK,nm)}catch(x){}a.dispatchEvent(new Event('input',{bubbles:true}));a.dispatchEvent(new Event('change',{bubbles:true}))}catch(x){}}
+function close(){el.classList.remove('on');try{aiRefresh()}catch(x){}autoNome()}
 f.onsubmit=async ev=>{ev.preventDefault();const nm=u.value.trim(),pw=p.value.trim();
  if(!nm||!pw){e.textContent='Informe o usuário e a senha.';return}
  e.textContent='';b.disabled=true;b.textContent='Verificando…';
@@ -1168,7 +1171,7 @@ f.onsubmit=async ev=>{ev.preventDefault();const nm=u.value.trim(),pw=p.value.tri
  if(net||!j){e.textContent='Não foi possível falar com o servidor da equipe. Verifique a rede e tente de novo.';return}
  if(j.ok||j.error=='empty'||j.error=='rate_limited'){try{localStorage.setItem(PX_C,pw);localStorage.setItem('laudo_user_v1',nm)}catch(x){}p.value='';close();return}
  e.textContent=j.error=='auth'?'Usuário ou senha incorretos.':'Não foi possível validar o acesso agora. Tente novamente.';p.select()};
-if(need())open();
+if(need())open();else autoNome();try{const oc=clearAll;clearAll=function(){const r=oc.apply(this,arguments);setTimeout(autoNome,0);return r}}catch(x){}
 document.addEventListener('click',ev=>{const t=ev.target&&ev.target.closest&&ev.target.closest('#aiclr');if(t)setTimeout(()=>{if(need())open()},400)});
 })();
 </script>
