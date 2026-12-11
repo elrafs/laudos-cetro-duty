@@ -1053,7 +1053,9 @@ gen=function(k){
   try{if(w){window.__bkShow&&window.__bkShow()}else{window.__bkHide&&window.__bkHide()}}catch(e){}
   if(!w&&window.clipPlay)window.clipPlay()}
  window.clipPlay=function(){['clipsvg','dnasvg'].forEach(function(id){const v=document.getElementById(id);if(!v)return;v.classList.remove('play');void v.getBoundingClientRect();v.classList.add('play');if(id=='dnasvg'&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)){try{v.querySelectorAll('animate').forEach(function(a){a.beginElement()})}catch(e){}}})};
- document.getElementById('dnasvg').addEventListener('click',window.clipPlay);
+ (function(){const U='https://www.cetro.com.br',go=function(){window.open(U,'_blank','noopener')};
+  [document.getElementById('dnasvg'),document.querySelector('.brand .dnat')].forEach(function(e){if(!e)return;e.style.cursor='pointer';e.setAttribute('role','link');e.setAttribute('tabindex','0');e.setAttribute('title','Abrir cetro.com.br');e.addEventListener('click',go);e.addEventListener('keydown',function(ev){if(ev.key=='Enter'||ev.key==' '){ev.preventDefault();go()}})});
+  const lg=document.querySelector('.brand>img');if(lg){lg.style.cursor='pointer';lg.setAttribute('role','link');lg.setAttribute('tabindex','0');lg.setAttribute('title','Voltar à Home');lg.addEventListener('click',function(){show('home')});lg.addEventListener('keydown',function(ev){if(ev.key=='Enter'||ev.key==' '){ev.preventDefault();show('home')}})}})();
  $('clipbtn').onclick=window.clipPlay;
  $('hgo').onclick=()=>show('wr');hb.onclick=()=>show('home');show('home')})();
 </script>
