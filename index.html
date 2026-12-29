@@ -593,7 +593,8 @@ const EMB=()=>{const g=k=>($(k).value||'').trim(),sem=g('acond')=='sem caixa',d=
  return p.join(' ')};
 const CL=k=>($(k).value||'').trim().replace(/[.;,\s]+$/,'');
 const ACE=()=>{const a=$('acess').value,l=CL('acesl'),n=CL('acesn'),nv=n?'Os seguintes acessórios não vieram com o equipamento: '+n+'.':'';return a=='vieram'?'Os acessórios vieram com o equipamento: '+(l||'[...]')+'.'+(nv?' '+nv:''):a=='nao'?(nv||'Os acessórios não vieram com o equipamento.'):a=='sem'?'O equipamento não possui acessórios.':''};
-const DET=()=>{const f=(c,k,r)=>$(c).value==k?'\nDetalhamento '+r+': '+(CL(k=='com fissura'?'fissl':'amasl')||'[...]')+'.':'';return f('amas','com pontos de amassamento','do amassamento')+f('fiss','com fissura','da fissura')};
+const POL=t=>{t=(t||'').replace(/\s+/g,' ').replace(/\s+([,.;:])/g,'$1').replace(/,(?=\S)/g,', ').replace(/\b(esta|estao)\b(?= (?:com|sem|danificad|amassad|fissurad|trincad|solt|quebrad|rachad|present|aparent|em |no |na |nos |nas ))/gi,function(m){return m.toLowerCase()=='esta'?'está':'estão'}).trim();return t?t.charAt(0).toUpperCase()+t.slice(1):t};
+const DET=()=>{const f=(c,k,r)=>$(c).value==k?'\nDetalhamento '+r+': '+(POL(CL(k=='com fissura'?'fissl':'amasl'))||'[...]')+'.':'';return f('amas','com pontos de amassamento','do amassamento')+f('fiss','com fissura','da fissura')};
 const LJ=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' e '+a[a.length-1];
 const CABO=()=>{if($('cabo').value=='não veio junto do equipamento')return 'O cabo de alimentação {cabo}.';
  const av=($('cabav').value||'').split('|').filter(Boolean);let t='O cabo de alimentação {cabo}, {cab2}, {cab3}, {cab4}, {cab5}.';
